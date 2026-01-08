@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "A11y Auditor",
+  "version": "1.0",
+  "description": "Audit d'accessibilité web en temps réel",
+  "permissions": [
+    "sidePanel",
+    "scripting",
+    "activeTab",
+    "storage"
+  ],
+  "side_panel": {
+    "default_path": "index.html"
+  },
+  "action": {
+    "default_title": "Ouvrir A11y Auditor"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
